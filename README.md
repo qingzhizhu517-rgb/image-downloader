@@ -2,7 +2,9 @@
 
 A simple GUI tool that downloads images from Unsplash in batch. Paste a list of search names and filenames, click Download, done.
 
-![screenshot](https://via.placeholder.com/500x450?text=Image+Downloader)
+<img width="506" height="487" alt="image" src="https://github.com/user-attachments/assets/5f05a311-9659-4753-8f96-32550775d56d" />
+<br>
+<img width="323" height="133" alt="image" src="https://github.com/user-attachments/assets/8b33bdb4-b282-418a-9604-4502cc5e21ef" />
 
 ## Features
 
