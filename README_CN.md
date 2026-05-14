@@ -2,7 +2,10 @@
 
 一个简单的 GUI 工具，从 Unsplash 批量下载高清图片。输入名称和文件名，点下载，完事。
 
-![截图](https://via.placeholder.com/500x450?text=Image+Downloader)
+<img width="506" height="487" alt="image" src="https://github.com/user-attachments/assets/5f05a311-9659-4753-8f96-32550775d56d" />
+<br>
+<img width="323" height="133" alt="image" src="https://github.com/user-attachments/assets/8b33bdb4-b282-418a-9604-4502cc5e21ef" />
+
 
 ## 功能
 
@@ -11,7 +14,6 @@
 - **可配置数量** — 每个名称下载 1 到 10 张
 - **自定义文件名** — 每个搜索名称对应你指定的文件名
 - **自动编号** — 下载多张时自动加序号，如 `cat_1.jpg`、`cat_2.jpg`
-- **无需安装** — 下载 `.exe`，双击即用
 
 ## 快速开始
 
