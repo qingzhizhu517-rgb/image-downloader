@@ -1,6 +1,8 @@
 import json
 import os
 
+import requests
+
 CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
 
 
@@ -43,3 +45,25 @@ def parse_input_lines(text):
         if stripped:
             lines.append(stripped)
     return lines
+
+
+UNSPLASH_SEARCH_URL = "https://api.unsplash.com/search/photos"
+
+
+def search_photos(query, per_page, api_key):
+    response = requests.get(
+        UNSPLASH_SEARCH_URL,
+        params={"query": query, "per_page": per_page},
+        headers={"Authorization": f"Client-ID {api_key}"},
+        timeout=10,
+    )
+    response.raise_for_status()
+    data = response.json()
+    return [item["urls"]["raw"] for item in data.get("results", [])]
+
+
+def download_image(url, filepath):
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    with open(filepath, "wb") as f:
+        f.write(response.content)

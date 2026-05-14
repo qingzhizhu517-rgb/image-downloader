@@ -94,3 +94,69 @@ def test_parse_input_lines_mixed_separators():
     text = 'cat, dog\nrabbit\nbird, fish'
     result = parse_input_lines(text)
     assert result == ['cat', 'dog', 'rabbit', 'bird', 'fish']
+
+
+from unittest.mock import patch, MagicMock
+from image_downloader import search_photos, download_image
+
+
+class TestSearchPhotos:
+    def test_returns_urls(self):
+        mock_response = MagicMock()
+        mock_response.json.return_value = {
+            "results": [
+                {"urls": {"raw": "https://example.com/img1.jpg"}},
+                {"urls": {"raw": "https://example.com/img2.jpg"}},
+            ]
+        }
+        with patch("image_downloader.requests.get", return_value=mock_response) as mock_get:
+            urls = search_photos("cat", 2, "fake-key")
+
+        assert urls == [
+            "https://example.com/img1.jpg",
+            "https://example.com/img2.jpg",
+        ]
+        mock_get.assert_called_once_with(
+            "https://api.unsplash.com/search/photos",
+            params={"query": "cat", "per_page": 2},
+            headers={"Authorization": "Client-ID fake-key"},
+            timeout=10,
+        )
+
+    def test_returns_empty_list_for_no_results(self):
+        mock_response = MagicMock()
+        mock_response.json.return_value = {"results": []}
+        with patch("image_downloader.requests.get", return_value=mock_response):
+            urls = search_photos("xyznonexistent123", 1, "fake-key")
+
+        assert urls == []
+
+    def test_raises_on_http_error(self):
+        import requests as rq
+
+        with patch("image_downloader.requests.get", side_effect=rq.HTTPError("403")):
+            with pytest.raises(rq.HTTPError):
+                search_photos("cat", 1, "bad-key")
+
+
+class TestDownloadImage:
+    @patch("image_downloader.requests.get")
+    def test_saves_image_file(self, mock_get, tmp_path):
+        mock_response = MagicMock()
+        mock_response.content = b"fake-image-bytes"
+        mock_get.return_value = mock_response
+
+        filepath = tmp_path / "test.jpg"
+        download_image("https://example.com/img.jpg", str(filepath))
+
+        assert filepath.exists()
+        assert filepath.read_bytes() == b"fake-image-bytes"
+
+    @patch("image_downloader.requests.get")
+    def test_raises_on_http_error(self, mock_get, tmp_path):
+        import requests as rq
+
+        mock_get.side_effect = rq.HTTPError("404")
+
+        with pytest.raises(rq.HTTPError):
+            download_image("https://example.com/missing.jpg", str(tmp_path / "out.jpg"))
