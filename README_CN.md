@@ -17,7 +17,7 @@
 
 ### 方式一：便携版（Windows）
 
-1. 从 [Releases](https://github.com/Aohs/tools/releases) 下载 `ImageDownloader.exe`
+1. 从 [Releases](https://github.com/qingzhizhu517-rgb/image-downloader/releases) 下载 `ImageDownloader.exe`
 2. 去 [unsplash.com/developers](https://unsplash.com/developers) 免费注册获取 Access Key
 3. 双击运行 `ImageDownloader.exe`
 4. 首次启动输入 Access Key（自动保存，下次不用再输）
@@ -26,7 +26,7 @@
 ### 方式二：源码运行
 
 ```bash
-git clone https://github.com/Aohs/tools.git
+git clone https://github.com/qingzhizhu517-rgb/image-downloader.git
 cd tools
 pip install -r requirements.txt
 python image_downloader.py

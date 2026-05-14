@@ -17,7 +17,7 @@ A simple GUI tool that downloads images from Unsplash in batch. Paste a list of 
 
 ### Option 1: Portable Executable (Windows)
 
-1. Download `ImageDownloader.exe` from [Releases](https://github.com/Aohs/tools/releases)
+1. Download `ImageDownloader.exe` from [Releases](https://github.com/qingzhizhu517-rgb/image-downloader/releases)
 2. Get a free Unsplash Access Key at [unsplash.com/developers](https://unsplash.com/developers)
 3. Double-click `ImageDownloader.exe`
 4. Enter your Access Key on first launch (saved automatically)
@@ -26,7 +26,7 @@ A simple GUI tool that downloads images from Unsplash in batch. Paste a list of 
 ### Option 2: Run from Source
 
 ```bash
-git clone https://github.com/Aohs/tools.git
+git clone https://github.com/qingzhizhu517-rgb/image-downloader.git
 cd tools
 pip install -r requirements.txt
 python image_downloader.py
