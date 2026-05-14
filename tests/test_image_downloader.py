@@ -2,10 +2,22 @@
 
 import json
 import os
+from unittest.mock import patch, MagicMock
 
 import pytest
 
-from image_downloader import load_api_key, save_api_key, CONFIG_PATH
+import requests
+
+from image_downloader import (
+    load_api_key,
+    save_api_key,
+    CONFIG_PATH,
+    sanitize_filename,
+    generate_filenames,
+    parse_input_lines,
+    search_photos,
+    download_image,
+)
 
 
 @pytest.fixture
@@ -31,9 +43,6 @@ def test_save_overwrites_existing(clean_config):
     save_api_key("first-key")
     save_api_key("second-key")
     assert load_api_key() == "second-key"
-
-
-from image_downloader import sanitize_filename, generate_filenames, parse_input_lines
 
 
 def test_sanitize_removes_illegal_chars():
@@ -96,10 +105,6 @@ def test_parse_input_lines_mixed_separators():
     assert result == ['cat', 'dog', 'rabbit', 'bird', 'fish']
 
 
-from unittest.mock import patch, MagicMock
-from image_downloader import search_photos, download_image
-
-
 class TestSearchPhotos:
     def test_returns_urls(self):
         mock_response = MagicMock()
@@ -132,10 +137,8 @@ class TestSearchPhotos:
         assert urls == []
 
     def test_raises_on_http_error(self):
-        import requests as rq
-
-        with patch("image_downloader.requests.get", side_effect=rq.HTTPError("403")):
-            with pytest.raises(rq.HTTPError):
+        with patch("image_downloader.requests.get", side_effect=requests.HTTPError("403")):
+            with pytest.raises(requests.HTTPError):
                 search_photos("cat", 1, "bad-key")
 
 
@@ -153,10 +156,8 @@ class TestDownloadImage:
         assert filepath.read_bytes() == b"fake-image-bytes"
 
     @patch("image_downloader.requests.get")
-    def test_raises_on_http_error(self, mock_get, tmp_path):
-        import requests as rq
+    def test_raises_on_http_error(self, mock_get):
+        mock_get.side_effect = requests.HTTPError("404")
 
-        mock_get.side_effect = rq.HTTPError("404")
-
-        with pytest.raises(rq.HTTPError):
-            download_image("https://example.com/missing.jpg", str(tmp_path / "out.jpg"))
+        with pytest.raises(requests.HTTPError):
+            download_image("https://example.com/missing.jpg", "out.jpg")
